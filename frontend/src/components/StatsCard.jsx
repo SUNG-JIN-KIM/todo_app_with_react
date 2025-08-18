@@ -6,7 +6,7 @@ const StatsCard = ({ stats }) => {
 
   return (
     <section className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-      <div className="card bg-blue-50 border-blue-200">
+      <div className="card bg-blue-50/80 border-blue-200">
         <div className="flex items-center gap-3">
           <BarChart3 className="text-blue-600" size={24} />
           <div>
@@ -16,7 +16,7 @@ const StatsCard = ({ stats }) => {
         </div>
       </div>
 
-      <div className="card bg-green-50 border-green-200">
+      <div className="card bg-green-50/80 border-green-200">
         <div className="flex items-center gap-3">
           <CheckCircle className="text-green-600" size={24} />
           <div>
@@ -28,7 +28,7 @@ const StatsCard = ({ stats }) => {
         </div>
       </div>
 
-      <div className="card bg-orange-50 border-orange-200">
+      <div className="card bg-orange-50/80 border-orange-200">
         <div className="flex items-center gap-3">
           <Circle className="text-orange-600" size={24} />
           <div>
@@ -40,7 +40,7 @@ const StatsCard = ({ stats }) => {
         </div>
       </div>
 
-      <div className="card bg-purple-50 border-purple-200">
+      <div className="card bg-purple-50/80 border-purple-200">
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center text-gray-50 text-xs font-bold">
             %

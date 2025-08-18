@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import StatsCard from "./components/StatsCard";
 import TodoForm from "./components/TodoForm";
@@ -27,6 +27,11 @@ const App = () => {
     error,
   } = useTodos();
 
+  // useEffect로 searchTerm 상태 변경을 처리 (최적화)
+  useEffect(() => {
+    setSearchTerm(searchTerm);
+  }, [searchTerm]);
+
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
   };
@@ -51,8 +56,18 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="relative min-h-screen">
+      <video
+        className="absolute top-0 left-0 w-full h-full object-cover"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        <source src="/b.mp4" type="video/mp4" />
+      </video>
+
+      <div className="max-w-4xl mx-auto px-4 py-8 relative z-10">
         <Header />
         <StatsCard stats={stats} />
 
@@ -64,7 +79,7 @@ const App = () => {
           onAddNew={() => setIsFormOpen(true)}
         />
 
-        <ErrorMessage error={error} />
+        {error && <ErrorMessage error={error} />}
 
         {loading ? (
           <LoadingSpinner />

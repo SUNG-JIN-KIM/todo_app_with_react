@@ -16,9 +16,13 @@ const TodoItem = ({ todo, onToggle, onEdit, onDelete }) => {
 
   return (
     <li className={`todo-item ${todo.completed ? "todo-completed" : ""}`}>
-      <div className="flex items-start gap-3">
+      <div
+        className={`bg-white/5 border border-gray-300/10 rounded-lg shadow-md p-4 flex items-start gap-3 ${
+          todo.completed ? "opacity-50" : ""
+        }`}
+      >
         <button
-          className={`w-5 h-5 rounded border-2 transition-colors duration-200 flex items-center justify-center ${
+          className={`w-5 h-5 rounded-full border-2 transition-colors duration-200 flex items-center justify-center ${
             todo.completed
               ? "bg-green-500 border-green-500 text-white"
               : "border-gray-300 hover:border-green-400"
